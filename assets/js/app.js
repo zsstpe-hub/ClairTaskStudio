@@ -140,6 +140,15 @@
   function render() {
     renderToday(); renderSummary(); renderWeek(); renderFilters(); renderProjects();
     renderGarden(); renderWorkload(); renderEsg(); renderConn();
+    // 植物長葉子的動畫只在第一次載入時播放，之後更新就不再重播
+    if (state.loaded && !state.grown) {
+      state.grown = true;
+      document.body.classList.add('grow-in');
+      setTimeout(function () { document.body.classList.remove('grow-in'); }, 1500);
+      // 手機上本週節奏先捲到今天
+      var strip = $('#weekStrip'), td = $('#weekStrip .col-today');
+      if (td && window.innerWidth <= 760 && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = Math.max(0, td.offsetLeft - strip.offsetLeft - 12);
+    }
   }
 
   function renderToday() {
