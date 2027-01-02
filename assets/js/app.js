@@ -44,10 +44,11 @@
     return name.slice(0, 2);
   }
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+  // 目前有任務的專案，依 PROJECT_ORDER 排序
   function projects() {
     var seen = {};
     state.tasks.forEach(function (t) { seen[t.project] = true; });
-    return Object.keys(seen).sort(function (a, b) { return a.localeCompare(b, 'zh-Hant'); });
+    return Object.keys(seen).sort(byProjectOrder);
   }
   // 依 config.js 的 PROJECT_ORDER 排序，沒列到的排在後面、依名稱排
   function byProjectOrder(a, b) {
@@ -56,8 +57,11 @@
     if (ia < 0) ia = order.length; if (ib < 0) ib = order.length;
     return ia - ib || a.localeCompare(b, 'zh-Hant');
   }
+  // 專案顏色固定：config.js 列出的專案各有一色，新增別的專案也不會讓它們換色
+  var COLOR_BASE = ((window.TASKBOARD_CONFIG || {}).PROJECT_ORDER || []).slice()
+    .sort(function (a, b) { return a.localeCompare(b, 'zh-Hant'); });
   function projectColor(name) {
-    var i = projects().indexOf(name);
+    var i = COLOR_BASE.indexOf(name);
     return PALETTE[(i < 0 ? hash(name) : i) % PALETTE.length];
   }
   function personColor(name) { return PALETTE[hash(name) % PALETTE.length]; }
@@ -275,7 +279,7 @@
   }
 
   function renderGarden() {
-    var names = projects().slice().sort(byProjectOrder);
+    var names = projects();
     $('#garden').innerHTML = names.length ? names.map(function (p) {
       var all = state.tasks.filter(function (t) { return t.project === p; });
       var done = all.filter(isDone).length;

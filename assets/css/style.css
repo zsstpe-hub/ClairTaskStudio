@@ -79,11 +79,10 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
   -webkit-mask: url(../img/elven-archer-mark.png) center / contain no-repeat; mask: url(../img/elven-archer-mark.png) center / contain no-repeat; }
 .brand-mark::after { position: absolute; inset: 3px 4px 0; -webkit-mask-position: center bottom; mask-position: center bottom; }
 [data-theme="dark"] .brand-mark::after, [data-theme="dark"] .foot-logo { background: var(--head); }
-.today { display: flex; align-items: center; gap: 8px; }
 .brand-word { display: inline-block; width: 66px; height: 13.5px; flex: none; background: var(--wood-ink);
   -webkit-mask: url(../img/elven-archer-zh.png) left center / contain no-repeat; mask: url(../img/elven-archer-zh.png) left center / contain no-repeat; }
 .brand h1 { font-size: 1.5rem; font-weight: 900; line-height: 1.2; }
-.today { margin: 0; font-size: .82rem; color: var(--muted); font-family: var(--num); }
+.today { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .82rem; color: var(--muted); font-family: var(--num); }
 .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .pill { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--card); font-size: .82rem; cursor: pointer; }
